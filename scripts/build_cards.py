@@ -111,17 +111,17 @@ def ascii_wordmark(word: str, x: float, y: float, cell: float = 6.6) -> str:
 
 
 def hero(stats: list[tuple[str, int]]) -> str:
-    w, h = 1200, 460
+    w, h = 1200, 500
     stats_svg = "".join(
-        f'<text x="{40 + i * 200}" y="410" font-size="40">{v:,}</text>'
-        f'<text x="{40 + i * 200}" y="438" font-size="18" class="m">{escape(k)}</text>'
+        f'<text x="{40 + i * 200}" y="450" font-size="40">{v:,}</text>'
+        f'<text x="{40 + i * 200}" y="478" font-size="18" class="m">{escape(k)}</text>'
         for i, (k, v) in enumerate(stats)
     )
     body = f"""
 <text x="40" y="66" font-size="26">Hello, I'm</text>
-{ascii_wordmark(LOGIN, 40, 112)}
-<text x="40" y="286" font-size="28">Python / C++ / JavaScript / SQL</text>
-<text x="40" y="330" font-size="26" style="fill:#b1bac4">Math @ University of Toronto</text>
+{ascii_wordmark(LOGIN, 40, 116, cell=9)}
+<text x="40" y="326" font-size="28">Python / C++ / JavaScript / SQL</text>
+<text x="40" y="370" font-size="26" style="fill:#b1bac4">Math @ University of Toronto</text>
 {stats_svg}
 """
     return svg(w, h, body, f"{LOGIN} profile header")
