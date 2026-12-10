@@ -111,17 +111,17 @@ def ascii_wordmark(word: str, x: float, y: float, cell: float = 6.6) -> str:
 
 
 def hero(stats: list[tuple[str, int]]) -> str:
-    w, h = 1200, 400
+    w, h = 1200, 440
     stats_svg = "".join(
-        f'<text x="{40 + i * 150}" y="350" font-size="30">{v:,}</text>'
-        f'<text x="{40 + i * 150}" y="372" font-size="12" class="m">{escape(k)}</text>'
+        f'<text x="{40 + i * 200}" y="392" font-size="40">{v:,}</text>'
+        f'<text x="{40 + i * 200}" y="420" font-size="18" class="m">{escape(k)}</text>'
         for i, (k, v) in enumerate(stats)
     )
     body = f"""
-<text x="40" y="70" font-size="14" class="m">Hello, I'm</text>
+<text x="40" y="66" font-size="20" class="m">Hello, I'm</text>
 {ascii_wordmark(LOGIN, 40, 102)}
-<text x="40" y="250" font-size="20">Python / C++ / JavaScript / SQL</text>
-<text x="40" y="280" font-size="14" class="m">Math @ University of Toronto</text>
+<text x="40" y="270" font-size="28">Python / C++ / JavaScript / SQL</text>
+<text x="40" y="306" font-size="20" class="m">Math @ University of Toronto</text>
 {stats_svg}
 """
     return svg(w, h, body, f"{LOGIN} profile header")
@@ -240,6 +240,20 @@ def momentum(user: dict) -> str:
     return svg(w, h, top + "".join(bars), "Contributions over the last 30 days")
 
 
+# Links drawn in the header's font and scale. Each is placed at width = w / 1200
+# of the README so it lines up with the header card (see README.md).
+LINKS = [("link-portfolio.svg", "Portfolio", 40, 182, True), ("link-linkedin.svg", "LinkedIn", 0, 110, False)]
+
+
+def link_svg(text: str, x: int, w: int, dot: bool) -> str:
+    sep = f'<tspan class="m"> ·</tspan>' if dot else ""
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="36" viewBox="0 0 {w} 36" role="img" aria-label="{escape(text)}">'
+        f'<style>text {{ font-family: {MONO}; font-size: 20px; }} .m {{ fill: {MUTED}; }}</style>'
+        f'<text x="{x}" y="24" fill="{ACCENT}">{escape(text)}{sep}</text></svg>\n'
+    )
+
+
 def main() -> None:
     user = gql(QUERY, login=LOGIN)["user"]
     repo_list = user["repositories"]["nodes"]
@@ -253,6 +267,8 @@ def main() -> None:
     (OUT / "focus.svg").write_text(focus(repos))
     (OUT / "languages.svg").write_text(languages(repo_list))
     (OUT / "momentum.svg").write_text(momentum(user))
+    for name, text, x, w, dot in LINKS:
+        (OUT / name).write_text(link_svg(text, x, w, dot))
     # Version the image links so GitHub's image cache picks up new cards.
     readme = OUT.parent / "README.md"
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")

@@ -1,9 +1,5 @@
-<p align="center">
-  <img src="assets/hero.svg?v=202612101359" width="100%" alt="kevmtbui: repositories and contributions">
-</p>
-
 <p>
-  <a href="https://kevmtbui.github.io">Portfolio</a> · <a href="https://linkedin.com/in/kmtbui">LinkedIn</a>
+  <img src="assets/hero.svg?v=202612101403" width="100%" alt="kevmtbui: repositories and contributions"><br><a href="https://kevmtbui.github.io"><img src="assets/link-portfolio.svg?v=202612101403" width="15.17%" alt="Portfolio"></a><a href="https://linkedin.com/in/kmtbui"><img src="assets/link-linkedin.svg?v=202612101403" width="9.17%" alt="LinkedIn"></a>
 </p>
 
 ## About
@@ -32,11 +28,11 @@ I like projects with a real input and a real output: NBA data in, game projectio
 
 ## What I'm building
 
-<img src="assets/focus.svg?v=202612101359" width="100%" alt="nba-projection-model: currently testing and tuning the model">
+<img src="assets/focus.svg?v=202612101403" width="100%" alt="nba-projection-model: currently testing and tuning the model">
 
 ## Languages
 
-<img src="assets/languages.svg?v=202612101359" width="100%" alt="Languages across my public repositories">
+<img src="assets/languages.svg?v=202612101403" width="100%" alt="Languages across my public repositories">
 
 ## Projects
 
@@ -99,6 +95,6 @@ Shoots 4-photo strips, dithers them for thermal paper and prints over USB. One G
 
 ## Last 30 days
 
-<img src="assets/momentum.svg?v=202612101359" width="100%" alt="Contributions over the last 30 days">
+<img src="assets/momentum.svg?v=202612101403" width="100%" alt="Contributions over the last 30 days">
 
 <sub>Cards refresh daily from my GitHub data via <code>scripts/build_cards.py</code>.</sub>
