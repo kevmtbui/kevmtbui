@@ -2,7 +2,7 @@
   <img src="assets/hero.svg?v=202612101359" width="100%" alt="kevmtbui: repositories and contributions">
 </p>
 
-<p align="center">
+<p>
   <a href="https://kevmtbui.github.io">Portfolio</a> · <a href="https://linkedin.com/in/kmtbui">LinkedIn</a>
 </p>
 
