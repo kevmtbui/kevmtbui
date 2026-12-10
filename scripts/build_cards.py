@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import textwrap
 import urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -242,6 +243,10 @@ def main() -> None:
     (OUT / "focus.svg").write_text(focus(repos))
     (OUT / "languages.svg").write_text(languages(repo_list))
     (OUT / "momentum.svg").write_text(momentum(user))
+    # Version the image links so GitHub's image cache picks up new cards.
+    readme = OUT.parent / "README.md"
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M")
+    readme.write_text(re.sub(r'(src="assets/[\w-]+\.svg)(\?v=\w+)?"', rf'\1?v={stamp}"', readme.read_text()))
     print("cards written:", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))
 
 
