@@ -25,27 +25,27 @@
 <g class="fade" style="animation-delay:0.30s">
   <circle cx="46" cy="145" r="6" fill="#3572A5"/>
   <text x="60" y="150" font-size="15">Python</text>
-  <text x="40" y="172" font-size="11.5" class="muted">54% avg share per repo</text>
+  <text x="40" y="172" font-size="11.5" class="muted">57% avg share per repo</text>
   <rect x="40" y="182" width="240" height="3" rx="1.5" fill="#26324f"/>
-  <rect x="40" y="182" width="129" height="3" rx="1.5" fill="#3572A5" style="transform-origin:40px 0;animation:growx 1.2s 0.5s both ease-out"/>
+  <rect x="40" y="182" width="138" height="3" rx="1.5" fill="#3572A5" style="transform-origin:40px 0;animation:growx 1.2s 0.5s both ease-out"/>
 </g><g class="fade" style="animation-delay:0.40s">
   <circle cx="326" cy="145" r="6" fill="#7355dd"/>
   <text x="340" y="150" font-size="15">C#</text>
-  <text x="320" y="172" font-size="11.5" class="muted">17% avg share per repo</text>
+  <text x="320" y="172" font-size="11.5" class="muted">15% avg share per repo</text>
   <rect x="320" y="182" width="240" height="3" rx="1.5" fill="#26324f"/>
-  <rect x="320" y="182" width="40" height="3" rx="1.5" fill="#7355dd" style="transform-origin:320px 0;animation:growx 1.2s 0.6s both ease-out"/>
+  <rect x="320" y="182" width="37" height="3" rx="1.5" fill="#7355dd" style="transform-origin:320px 0;animation:growx 1.2s 0.6s both ease-out"/>
 </g><g class="fade" style="animation-delay:0.50s">
   <circle cx="606" cy="145" r="6" fill="#f1e05a"/>
   <text x="620" y="150" font-size="15">JavaScript</text>
-  <text x="600" y="172" font-size="11.5" class="muted">14% avg share per repo</text>
+  <text x="600" y="172" font-size="11.5" class="muted">13% avg share per repo</text>
   <rect x="600" y="182" width="240" height="3" rx="1.5" fill="#26324f"/>
-  <rect x="600" y="182" width="33" height="3" rx="1.5" fill="#f1e05a" style="transform-origin:600px 0;animation:growx 1.2s 0.7s both ease-out"/>
+  <rect x="600" y="182" width="31" height="3" rx="1.5" fill="#f1e05a" style="transform-origin:600px 0;animation:growx 1.2s 0.7s both ease-out"/>
 </g><g class="fade" style="animation-delay:0.60s">
   <circle cx="886" cy="145" r="6" fill="#e34c26"/>
   <text x="900" y="150" font-size="15">HTML</text>
-  <text x="880" y="172" font-size="11.5" class="muted">12% avg share per repo</text>
+  <text x="880" y="172" font-size="11.5" class="muted">11% avg share per repo</text>
   <rect x="880" y="182" width="240" height="3" rx="1.5" fill="#26324f"/>
-  <rect x="880" y="182" width="28" height="3" rx="1.5" fill="#e34c26" style="transform-origin:880px 0;animation:growx 1.2s 0.8s both ease-out"/>
+  <rect x="880" y="182" width="26" height="3" rx="1.5" fill="#e34c26" style="transform-origin:880px 0;animation:growx 1.2s 0.8s both ease-out"/>
 </g><g class="fade" style="animation-delay:0.70s">
   <circle cx="46" cy="215" r="6" fill="#663399"/>
   <text x="60" y="220" font-size="15">CSS</text>
