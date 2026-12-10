@@ -34,6 +34,7 @@ QUERY = """
 query($login: String!) {
   user(login: $login) {
     contributionsCollection {
+      contributionYears
       contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
     }
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
@@ -59,6 +60,17 @@ def gql(query: str, **variables) -> dict:
     if "errors" in body:
         raise RuntimeError(body["errors"])
     return body["data"]
+
+
+def all_time_contributions(years: list[int]) -> int:
+    """Sum the contribution calendar for every year the account has been active."""
+    parts = " ".join(
+        f'y{y}: contributionsCollection(from: "{y}-01-01T00:00:00Z", to: "{y}-12-31T23:59:59Z") '
+        "{ contributionCalendar { totalContributions } }"
+        for y in years
+    )
+    data = gql(f"query($login: String!) {{ user(login: $login) {{ {parts} }} }}", login=LOGIN)["user"]
+    return sum(v["contributionCalendar"]["totalContributions"] for v in data.values())
 
 
 def svg(w: int, h: int, body: str, label: str) -> str:
@@ -99,19 +111,17 @@ def ascii_wordmark(word: str, x: float, y: float, cell: float = 6.6) -> str:
 
 
 def hero(stats: list[tuple[str, int]]) -> str:
-    w, h = 1200, 440
-    stat_w = 320
+    w, h = 1200, 400
     stats_svg = "".join(
-        f'<text x="{40 + i * stat_w:.0f}" y="392" font-size="30">{v:,}</text>'
-        f'<text x="{40 + i * stat_w:.0f}" y="414" font-size="12" class="m">{escape(k)}</text>'
+        f'<text x="{40 + i * 200}" y="350" font-size="30">{v:,}</text>'
+        f'<text x="{40 + i * 200}" y="372" font-size="12" class="m">{escape(k)}</text>'
         for i, (k, v) in enumerate(stats)
     )
     body = f"""
 <text x="40" y="70" font-size="14" class="m">Hello, I'm</text>
 {ascii_wordmark(LOGIN, 40, 102)}
 <text x="40" y="250" font-size="20">Python / C++ / JavaScript / SQL</text>
-<text x="40" y="280" font-size="14" class="m">Math @ University of Toronto · seeking SWE internships</text>
-<line x1="40" y1="340" x2="{w - 40}" y2="340" stroke="{LINE}"/>
+<text x="40" y="280" font-size="14" class="m">Math @ University of Toronto</text>
 {stats_svg}
 """
     return svg(w, h, body, f"{LOGIN} profile header")
@@ -236,7 +246,7 @@ def main() -> None:
     repos = {r["name"]: r for r in repo_list}
     stats = [
         ("repositories", user["repositories"]["totalCount"]),
-        ("contributions", user["contributionsCollection"]["contributionCalendar"]["totalContributions"]),
+        ("total contributions", all_time_contributions(user["contributionsCollection"]["contributionYears"])),
     ]
     OUT.mkdir(exist_ok=True)
     (OUT / "hero.svg").write_text(hero(stats))
