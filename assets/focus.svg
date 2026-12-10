@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="What I&#x27;m building now">
+<style>
+  text { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; fill: #e6edf7; }
+  .lbl { font-size: 12px; letter-spacing: 3px; fill: #8b98b5; }
+  .ttl { font-size: 24px; }
+  .muted { fill: #8b98b5; }
+  .fade { opacity: 0; animation: fade .8s ease-out forwards; }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes dash { to { stroke-dashoffset: -24; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }
+</style>
+<defs>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#16203a" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="1200" height="300" rx="18" fill="#0a0f1c"/>
+<rect width="1200" height="300" rx="18" fill="url(#grid)" opacity=".55"/>
+<rect x=".5" y=".5" width="1199" height="299" rx="18" fill="none" stroke="#26324f"/>
+<text x="40" y="52" class="lbl">CURRENT FOCUS</text><text x="40" y="86" class="ttl">What I&#x27;m building now</text><line x1="40" y1="108" x2="1160" y2="108" stroke="#26324f" stroke-dasharray="6 6"/>
+<g class="fade" style="animation-delay:0.30s">
+  <text x="40" y="166" font-size="34" style="fill:#6aa6ff">01</text>
+  <line x1="40" y1="186" x2="373" y2="186" stroke="#26324f"/>
+  <text x="40" y="220" font-size="17">kevmtbui.github.io</text>
+  <text x="40" y="246" font-size="12.5" class="muted">Portfolio where commits become shots</text>
+  <circle cx="45" cy="268" r="5" fill="#f1e05a"/>
+  <text x="56" y="272" font-size="12" class="muted">JavaScript · last push 2026-12-10</text>
+</g><g class="fade" style="animation-delay:0.55s">
+  <text x="413" y="166" font-size="34" style="fill:#6aa6ff">02</text>
+  <line x1="413" y1="186" x2="747" y2="186" stroke="#26324f"/>
+  <text x="413" y="220" font-size="17">nba-projection-model</text>
+  <text x="413" y="246" font-size="12.5" class="muted">NBA game projections on a DuckDB lakehouse</text>
+  <circle cx="418" cy="268" r="5" fill="#3572A5"/>
+  <text x="429" y="272" font-size="12" class="muted">Python · last push 2026-12-02</text>
+</g><g class="fade" style="animation-delay:0.80s">
+  <text x="787" y="166" font-size="34" style="fill:#6aa6ff">03</text>
+  <line x1="787" y1="186" x2="1120" y2="186" stroke="#26324f"/>
+  <text x="787" y="220" font-size="17">portable-pi-photobooth</text>
+  <text x="787" y="246" font-size="12.5" class="muted">Raspberry Pi booth that prints on thermal paper</text>
+  <circle cx="792" cy="268" r="5" fill="#3572A5"/>
+  <text x="803" y="272" font-size="12" class="muted">Python · last push 2026-12-01</text>
+</g>
+</svg>

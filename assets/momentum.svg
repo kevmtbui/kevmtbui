@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Momentum, made visible">
+<style>
+  text { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace; fill: #e6edf7; }
+  .lbl { font-size: 12px; letter-spacing: 3px; fill: #8b98b5; }
+  .ttl { font-size: 24px; }
+  .muted { fill: #8b98b5; }
+  .fade { opacity: 0; animation: fade .8s ease-out forwards; }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes dash { to { stroke-dashoffset: -24; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }
+</style>
+<defs>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="#16203a" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="1200" height="400" rx="18" fill="#0a0f1c"/>
+<rect width="1200" height="400" rx="18" fill="url(#grid)" opacity=".55"/>
+<rect x=".5" y=".5" width="1199" height="399" rx="18" fill="none" stroke="#26324f"/>
+<text x="40" y="52" class="lbl">PROFILE SIGNAL</text><text x="40" y="86" class="ttl">Momentum, made visible</text><line x1="40" y1="108" x2="1160" y2="108" stroke="#26324f" stroke-dasharray="6 6"/>
+<g class="fade" style="animation-delay:0.30s"><text x="40" y="166" font-size="34">13</text><text x="40" y="190" class="lbl">REPOSITORIES</text></g><g class="fade" style="animation-delay:0.45s"><text x="320" y="166" font-size="34">1</text><text x="320" y="190" class="lbl">STARS</text></g><g class="fade" style="animation-delay:0.60s"><text x="600" y="166" font-size="34">103</text><text x="600" y="190" class="lbl">CONTRIBUTIONS</text></g><g class="fade" style="animation-delay:0.75s"><text x="880" y="166" font-size="34">6</text><text x="880" y="190" class="lbl">FOLLOWERS</text></g><rect x="48" y="353.0" width="77" height="2.0" rx="3" fill="#26324f" opacity="0.35" style="transform-origin:0 355px;animation:grow .9s 0.60s both ease-out"/><text x="87" y="375" font-size="11" class="muted" text-anchor="middle">Jan</text><rect x="141" y="353.0" width="77" height="2.0" rx="3" fill="#26324f" opacity="0.35" style="transform-origin:0 355px;animation:grow .9s 0.66s both ease-out"/><text x="180" y="375" font-size="11" class="muted" text-anchor="middle">Feb</text><rect x="235" y="353.0" width="77" height="2.0" rx="3" fill="#26324f" opacity="0.35" style="transform-origin:0 355px;animation:grow .9s 0.72s both ease-out"/><text x="273" y="375" font-size="11" class="muted" text-anchor="middle">Mar</text><rect x="328" y="353.0" width="77" height="2.0" rx="3" fill="#26324f" opacity="0.35" style="transform-origin:0 355px;animation:grow .9s 0.78s both ease-out"/><text x="367" y="375" font-size="11" class="muted" text-anchor="middle">Apr</text><rect x="421" y="353.0" width="77" height="2.0" rx="3" fill="#26324f" opacity="0.35" style="transform-origin:0 355px;animation:grow .9s 0.84s both ease-out"/><text x="460" y="375" font-size="11" class="muted" text-anchor="middle">May</text><rect x="515" y="353.0" width="77" height="2.0" rx="3" fill="#26324f" opacity="0.35" style="transform-origin:0 355px;animation:grow .9s 0.90s both ease-out"/><text x="553" y="375" font-size="11" class="muted" text-anchor="middle">Jun</text><rect x="608" y="353.0" width="77" height="2.0" rx="3" fill="#26324f" opacity="0.35" style="transform-origin:0 355px;animation:grow .9s 0.96s both ease-out"/><text x="647" y="375" font-size="11" class="muted" text-anchor="middle">Jul</text><rect x="701" y="353.0" width="77" height="2.0" rx="3" fill="#26324f" opacity="0.35" style="transform-origin:0 355px;animation:grow .9s 1.02s both ease-out"/><text x="740" y="375" font-size="11" class="muted" text-anchor="middle">Aug</text><rect x="795" y="353.0" width="77" height="2.0" rx="3" fill="#26324f" opacity="0.35" style="transform-origin:0 355px;animation:grow .9s 1.08s both ease-out"/><text x="833" y="375" font-size="11" class="muted" text-anchor="middle">Sep</text><rect x="888" y="353.0" width="77" height="2.0" rx="3" fill="#26324f" opacity="0.35" style="transform-origin:0 355px;animation:grow .9s 1.14s both ease-out"/><text x="927" y="375" font-size="11" class="muted" text-anchor="middle">Oct</text><rect x="981" y="255.2" width="77" height="99.8" rx="3" fill="#6aa6ff" opacity="0.94" style="transform-origin:0 355px;animation:grow .9s 1.20s both ease-out"/><text x="1020" y="375" font-size="11" class="muted" text-anchor="middle">Nov</text><text x="1020" y="247" font-size="11" text-anchor="middle" class="fade" style="animation-delay:1.80s">49</text><rect x="1075" y="245.0" width="77" height="110.0" rx="3" fill="#6aa6ff" opacity="1.00" style="transform-origin:0 355px;animation:grow .9s 1.26s both ease-out"/><text x="1113" y="375" font-size="11" class="muted" text-anchor="middle">Dec</text><text x="1113" y="237" font-size="11" text-anchor="middle" class="fade" style="animation-delay:1.86s">54</text>
+</svg>
