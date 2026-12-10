@@ -118,10 +118,10 @@ def hero(stats: list[tuple[str, int]]) -> str:
         for i, (k, v) in enumerate(stats)
     )
     body = f"""
-<text x="40" y="66" font-size="26">Hello, I'm</text>
+<text x="40" y="66" font-size="23">Hello, I'm</text>
 {ascii_wordmark(LOGIN, 40, 116, cell=9)}
 <text x="40" y="326" font-size="28">Python / C++ / JavaScript / SQL</text>
-<text x="40" y="370" font-size="26" style="fill:#b1bac4">Math @ University of Toronto</text>
+<text x="40" y="370" font-size="23" style="fill:#b1bac4">Math @ University of Toronto</text>
 {stats_svg}
 """
     return svg(w, h, body, f"{LOGIN} profile header")
@@ -242,15 +242,15 @@ def momentum(user: dict) -> str:
 
 # Links drawn in the header's font and scale. Each is placed at width = w / 1200
 # of the README so it lines up with the header card (see README.md).
-LINKS = [("link-portfolio.svg", "Portfolio", 40, 226, True), ("link-linkedin.svg", "LinkedIn", 0, 135, False)]
+LINKS = [("link-portfolio.svg", "Portfolio", 40, 205, True), ("link-linkedin.svg", "LinkedIn", 0, 120, False)]
 
 
 def link_svg(text: str, x: int, w: int, dot: bool) -> str:
     sep = f'<tspan class="m"> ·</tspan>' if dot else ""
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="44" viewBox="0 0 {w} 44" role="img" aria-label="{escape(text)}">'
-        f'<style>text {{ font-family: {MONO}; font-size: 26px; }} .m {{ fill: {MUTED}; }}</style>'
-        f'<text x="{x}" y="30" fill="{ACCENT}">{escape(text)}{sep}</text></svg>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="40" viewBox="0 0 {w} 40" role="img" aria-label="{escape(text)}">'
+        f'<style>text {{ font-family: {MONO}; font-size: 23px; }} .m {{ fill: {MUTED}; }}</style>'
+        f'<text x="{x}" y="27" fill="{ACCENT}">{escape(text)}{sep}</text></svg>\n'
     )
 
 
