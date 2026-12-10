@@ -54,4 +54,4 @@ An anti-productivity agent: screen capture, OCR and Gemini detect when you're fo
 
 ## 🧰 Stack
 
-`Python` `JavaScript` `DuckDB` `Parquet` `pandas` `Gemini API` `Google Cloud TTS` `Raspberry Pi` `Unity / C#` `GitHub Actions`
+`Python` `JavaScript` `DuckDB` `Parquet` `Gemini API` `Google Cloud TTS` `Raspberry Pi` `Unity / C#` `GitHub Actions`
