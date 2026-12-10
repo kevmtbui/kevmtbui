@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="kevmtbui: ASCII portrait and GitHub stats">
+  <img src="assets/hero.svg" width="100%" alt="kevmtbui: repositories and contributions">
 </p>
 
 <p align="center">
@@ -12,27 +12,21 @@
 
 <table>
 <tr>
-<td width="62%" valign="top">
+<td width="65%" valign="top">
 
-I like projects with a real input and a real output: NBA data in, game projections out. A resume in, a spoken mock interview out.
+I like projects with a real input and a real output: NBA data in, game projections out. A resume in, a spoken mock interview out. A button press in, a printed photo strip out.
 
-**Experience**<br>
-🏎️ **Driverless Control**, UofT Formula Racing <sub>(Sep 2025 – now)</sub><br>
-<sub>C++ controller and ROS2 control loop for the driverless car</sub><br>
-💻 **Front-End Development Intern**, WinMagic <sub>(Nov 2022 – Apr 2023)</sub><br>
-<sub>React dashboard and shared UI components used by 25+ employees</sub>
-
-**Stack:** `Python` · `C++` · `JavaScript` · `SQL` · `FastAPI` · `React` · `DuckDB` · `Polars` · `PostgreSQL` · `ROS2`
+**Focus:** `Python` · `JavaScript` · `DuckDB` · `Gemini API` · `Raspberry Pi`
 
 </td>
-<td width="38%" valign="top">
+<td width="35%" valign="top">
 
 **By the numbers**
 
-**10–15%** lower cross-track error over 100+ ROS2 sim runs<br>
-**25–30%** lower latency in sim from a 60–120 Hz control loop<br>
-**235** pytest tests, **85%** coverage on my NBA engine<br>
-**40+** people have used MockMate
+**49** commits on my NBA model<br>
+**60** commits on a 4-person team build<br>
+**16** Advent of Code 2026 stars so far<br>
+**1** daily Action rebuilding my portfolio
 
 </td>
 </tr>
@@ -42,15 +36,11 @@ I like projects with a real input and a real output: NBA data in, game projectio
 
 <img src="assets/focus.svg" width="100%" alt="nba-projection-model: currently testing and tuning the model">
 
-Right now it's all the NBA model: running its projections against real results and adjusting the model based on what I find.
-
 ## Languages
 
 <img src="assets/languages.svg" width="100%" alt="Languages across my public repositories">
 
 ## Projects
-
-<img src="assets/timeline.svg" width="100%" alt="Timeline of my featured projects">
 
 <table>
 <tr>

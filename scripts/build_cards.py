@@ -6,28 +6,18 @@ The workflow in .github/workflows/cards.yml runs it daily.
 
 from __future__ import annotations
 
-import io
 import json
 import os
+import textwrap
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont
 
 LOGIN = "kevmtbui"
 OUT = Path(__file__).resolve().parent.parent / "assets"
-
-# Repo descriptions on GitHub are empty, so the taglines live here.
-FEATURED = {
-    "nba-projection-model": "NBA projection engine",
-    "MockMate": "AI mock interviews with voice and feedback",
-    "kevmtbui.github.io": "Portfolio where commits become shots",
-    "portable-pi-photobooth": "Raspberry Pi booth that prints on thermal paper",
-    "Growfolio": "LSTM + Gemini investing Chrome extension",
-    "DeProductify": "Anti-productivity agent: OCR + Gemini",
-}
 
 # Languages that come from generated or vendored files, not code I wrote.
 IGNORED_LANGS = {"TeX", "Roff", "ShaderLab", "HLSL", "Batchfile", "Procfile", "Dockerfile"}
@@ -42,16 +32,13 @@ MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 QUERY = """
 query($login: String!) {
   user(login: $login) {
-    avatarUrl(size: 256)
-    followers { totalCount }
     contributionsCollection {
       contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
     }
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
       totalCount
       nodes {
-        name stargazerCount createdAt pushedAt
-        primaryLanguage { name color }
+        name pushedAt
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } }
       }
     }
@@ -82,10 +69,6 @@ def svg(w: int, h: int, body: str, label: str) -> str:
 """
 
 
-def lang_of(repo: dict) -> dict:
-    return repo["primaryLanguage"] or {"name": "", "color": MUTED}
-
-
 # ---------- hero ----------
 
 FONTS = [
@@ -114,29 +97,9 @@ def ascii_wordmark(word: str, x: float, y: float, cell: float = 6.6) -> str:
     )
 
 
-def ascii_portrait(url: str, cx: float, cy: float, size: float, cols: int = 48, rows: int = 28) -> str:
-    """Grayscale ASCII version of the avatar, clipped to a circle."""
-    with urllib.request.urlopen(url) as resp:
-        img = Image.open(io.BytesIO(resp.read())).convert("L")
-    img = ImageOps.autocontrast(img.resize((cols, rows), Image.LANCZOS), cutoff=2)
-    ramp = " .:-=+*#%@"
-    cw, ch = size / cols, size / rows
-    out = []
-    for y in range(rows):
-        line = ""
-        for x in range(cols):
-            dx, dy = (x + .5) / cols - .5, (y + .5) / rows - .5
-            line += " " if dx * dx + dy * dy > .25 else ramp[min(9, img.getpixel((x, y)) * 10 // 256)]
-        out.append(
-            f'<text x="{cx - size / 2:.1f}" y="{cy - size / 2 + (y + 1) * ch:.1f}" font-size="{cw / .6:.1f}" '
-            f'textLength="{size:.0f}" xml:space="preserve" class="m">{escape(line)}</text>'
-        )
-    return "".join(out)
-
-
-def hero(user: dict, stats: list[tuple[str, int]], langs: list[str]) -> str:
+def hero(stats: list[tuple[str, int]]) -> str:
     w, h = 1200, 440
-    stat_w = (w - 80) / len(stats)
+    stat_w = 320
     stats_svg = "".join(
         f'<text x="{40 + i * stat_w:.0f}" y="392" font-size="30">{v:,}</text>'
         f'<text x="{40 + i * stat_w:.0f}" y="414" font-size="12" class="m">{escape(k)}</text>'
@@ -149,7 +112,6 @@ def hero(user: dict, stats: list[tuple[str, int]], langs: list[str]) -> str:
 <text x="40" y="280" font-size="14" class="m">Math @ University of Toronto · seeking SWE internships</text>
 <line x1="40" y1="340" x2="{w - 40}" y2="340" stroke="{LINE}"/>
 {stats_svg}
-{ascii_portrait(user["avatarUrl"], 950, 175, 270)}
 """
     return svg(w, h, body, f"{LOGIN} profile header")
 
@@ -157,35 +119,46 @@ def hero(user: dict, stats: list[tuple[str, int]], langs: list[str]) -> str:
 # ---------- focus ----------
 
 CURRENT = "nba-projection-model"
-CURRENT_STATUS = "Testing and tuning the model"
+CURRENT_STATUS = "testing and tuning"
 CURRENT_POINTS = [
-    ("Data", "Daily ETL of 2023-26 play-by-play into Parquet, queried with DuckDB + Polars"),
-    ("Model", "Leakage-safe features + seeded Monte Carlo sim of minutes and box scores"),
-    ("Tests", "235 pytest tests, 85% coverage, every pick forward-tested on a daily ledger"),
-    ("Now", "Testing the projections and adjusting the model"),
+    ("Data", "Daily ETL of NBA play-by-play into Parquet, DuckDB + Polars"),
+    ("Model", "Leakage-safe features + a seeded Monte Carlo simulator"),
+    ("Tests", "235 pytest tests, 85% coverage, picks graded daily"),
 ]
+CURRENT_NOTE = (
+    "Right now it's all the NBA model: running its projections against real "
+    "results and adjusting the model based on what I find."
+)
 
 
 def focus(repos: dict) -> str:
-    r, w, h = repos[CURRENT], 1200, 220
+    r, w = repos[CURRENT], 1000
     rows = "".join(
-        f'<text x="40" y="{108 + i * 26}" font-size="13" style="fill:{ACCENT}">{escape(k)}</text>'
-        f'<text x="140" y="{108 + i * 26}" font-size="13">{escape(v)}</text>'
+        f'<text x="40" y="{150 + i * 36}" font-size="19" style="fill:{ACCENT}">{escape(k)}</text>'
+        f'<text x="140" y="{150 + i * 36}" font-size="19">{escape(v)}</text>'
         for i, (k, v) in enumerate(CURRENT_POINTS)
     )
+    note_y = 150 + len(CURRENT_POINTS) * 36 + 30
+    note = "".join(
+        f'<text x="40" y="{note_y + i * 30}" font-size="19" class="m">{escape(line)}</text>'
+        for i, line in enumerate(textwrap.wrap(CURRENT_NOTE, 80))
+    )
+    h = note_y + 30 * len(textwrap.wrap(CURRENT_NOTE, 80)) + 10
     body = (
-        f'<text x="40" y="50" font-size="22">{escape(CURRENT)}</text>'
-        f'<text x="{w - 40}" y="49" font-size="13" text-anchor="end" style="fill:#3fb950">● {escape(CURRENT_STATUS.lower())}</text>'
-        f'<text x="40" y="74" font-size="13" class="m">{escape(FEATURED[CURRENT])} · Python, SQL, pytest · updated {r["pushedAt"][:10]}</text>'
-        f'<line x1="40" y1="88" x2="{w - 40}" y2="88" stroke="{LINE}"/>'
+        f'<text x="40" y="60" font-size="30">{escape(CURRENT)}</text>'
+        f'<text x="{w - 40}" y="58" font-size="17" text-anchor="end" style="fill:#3fb950">● {escape(CURRENT_STATUS)}</text>'
+        f'<text x="40" y="92" font-size="17" class="m">NBA projection engine · Python, SQL, pytest · updated {r["pushedAt"][:10]}</text>'
+        f'<line x1="40" y1="112" x2="{w - 40}" y2="112" stroke="{LINE}"/>'
         + rows
+        + f'<line x1="40" y1="{note_y - 32}" x2="{w - 40}" y2="{note_y - 32}" stroke="{LINE}"/>'
+        + note
     )
     return svg(w, h, body, f"Currently building {CURRENT}")
 
 
 # ---------- languages ----------
 
-def languages(repos: list[dict]) -> tuple[str, list[str]]:
+def languages(repos: list[dict]) -> str:
     # Each repo counts equally, so one huge generated file can't dominate.
     share: dict[str, float] = {}
     color: dict[str, str] = {}
@@ -202,39 +175,19 @@ def languages(repos: list[dict]) -> tuple[str, list[str]]:
             color[n] = e["node"]["color"] or MUTED
     top = [(n, s / counted) for n, s in sorted(share.items(), key=lambda kv: -kv[1]) if s / counted >= .01][:8]
 
-    w = 1200
-    colw = (w - 80) / 4
-    h = 40 + 64 * ((len(top) + 3) // 4)
+    w, cols = 1000, 3
+    colw = (w - 80) / cols
+    h = 50 + 80 * ((len(top) + cols - 1) // cols)
     items = []
     for i, (n, pct) in enumerate(top):
-        x, y = 40 + (i % 4) * colw, 50 + (i // 4) * 64
+        x, y = 40 + (i % cols) * colw, 60 + (i // cols) * 80
         items.append(
-            f'<text x="{x:.0f}" y="{y}" font-size="15">{escape(n)}</text>'
-            f'<text x="{x + colw - 40:.0f}" y="{y}" font-size="13" class="m" text-anchor="end">{pct:.0%}</text>'
-            f'<rect x="{x:.0f}" y="{y + 12}" width="{colw - 40:.0f}" height="4" rx="2" fill="{LINE}"/>'
-            f'<rect x="{x:.0f}" y="{y + 12}" width="{max((colw - 40) * pct, 4):.0f}" height="4" rx="2" fill="{color[n]}"/>'
+            f'<text x="{x:.0f}" y="{y}" font-size="21">{escape(n)}</text>'
+            f'<text x="{x + colw - 40:.0f}" y="{y}" font-size="19" class="m" text-anchor="end">{pct:.0%}</text>'
+            f'<rect x="{x:.0f}" y="{y + 14}" width="{colw - 40:.0f}" height="7" rx="3.5" fill="{LINE}"/>'
+            f'<rect x="{x:.0f}" y="{y + 14}" width="{max((colw - 40) * pct, 7):.0f}" height="7" rx="3.5" fill="{color[n]}"/>'
         )
-    return svg(w, h, "".join(items), "Languages, average share per repo"), [n for n, _ in top[:3]]
-
-
-# ---------- timeline ----------
-
-def timeline(repos: dict) -> str:
-    feat = sorted((repos[n] for n in FEATURED if n in repos), key=lambda r: r["createdAt"])
-    w, h, y = 1200, 200, 100
-    step = (w - 280) / max(1, len(feat) - 1)
-    nodes = []
-    for i, r in enumerate(feat):
-        x, lang = 140 + i * step, lang_of(r)
-        when = datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")).strftime("%b %Y")
-        ty = y - 52 if i % 2 == 0 else y + 34
-        nodes.append(
-            f'<circle cx="{x:.0f}" cy="{y}" r="6" fill="{lang["color"]}"/>'
-            f'<text x="{x:.0f}" y="{ty}" font-size="11" class="m" text-anchor="middle">{when}</text>'
-            f'<text x="{x:.0f}" y="{ty + 20}" font-size="14" text-anchor="middle">{escape(r["name"])}</text>'
-        )
-    body = f'<line x1="60" y1="{y}" x2="{w - 60}" y2="{y}" stroke="{LINE}"/>' + "".join(nodes)
-    return svg(w, h, body, "Featured projects, oldest to newest")
+    return svg(w, h, "".join(items), "Languages, average share per repo")
 
 
 # ---------- momentum: last 30 days ----------
@@ -282,16 +235,12 @@ def main() -> None:
     repos = {r["name"]: r for r in repo_list}
     stats = [
         ("repositories", user["repositories"]["totalCount"]),
-        ("stars", sum(r["stargazerCount"] for r in repo_list)),
-        ("contributions this year", user["contributionsCollection"]["contributionCalendar"]["totalContributions"]),
-        ("followers", user["followers"]["totalCount"]),
+        ("contributions", user["contributionsCollection"]["contributionCalendar"]["totalContributions"]),
     ]
     OUT.mkdir(exist_ok=True)
-    lang_svg, top_langs = languages(repo_list)
-    (OUT / "hero.svg").write_text(hero(user, stats, top_langs))
+    (OUT / "hero.svg").write_text(hero(stats))
     (OUT / "focus.svg").write_text(focus(repos))
-    (OUT / "languages.svg").write_text(lang_svg)
-    (OUT / "timeline.svg").write_text(timeline(repos))
+    (OUT / "languages.svg").write_text(languages(repo_list))
     (OUT / "momentum.svg").write_text(momentum(user))
     print("cards written:", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))
 
