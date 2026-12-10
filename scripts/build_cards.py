@@ -111,17 +111,17 @@ def ascii_wordmark(word: str, x: float, y: float, cell: float = 6.6) -> str:
 
 
 def hero(stats: list[tuple[str, int]]) -> str:
-    w, h = 1200, 440
+    w, h = 1200, 460
     stats_svg = "".join(
-        f'<text x="{40 + i * 200}" y="392" font-size="40">{v:,}</text>'
-        f'<text x="{40 + i * 200}" y="420" font-size="18" class="m">{escape(k)}</text>'
+        f'<text x="{40 + i * 200}" y="410" font-size="40">{v:,}</text>'
+        f'<text x="{40 + i * 200}" y="438" font-size="18" class="m">{escape(k)}</text>'
         for i, (k, v) in enumerate(stats)
     )
     body = f"""
-<text x="40" y="66" font-size="20" class="m">Hello, I'm</text>
-{ascii_wordmark(LOGIN, 40, 102)}
-<text x="40" y="270" font-size="28">Python / C++ / JavaScript / SQL</text>
-<text x="40" y="306" font-size="20" class="m">Math @ University of Toronto</text>
+<text x="40" y="66" font-size="26">Hello, I'm</text>
+{ascii_wordmark(LOGIN, 40, 112)}
+<text x="40" y="286" font-size="28">Python / C++ / JavaScript / SQL</text>
+<text x="40" y="330" font-size="26" style="fill:#b1bac4">Math @ University of Toronto</text>
 {stats_svg}
 """
     return svg(w, h, body, f"{LOGIN} profile header")
@@ -242,15 +242,15 @@ def momentum(user: dict) -> str:
 
 # Links drawn in the header's font and scale. Each is placed at width = w / 1200
 # of the README so it lines up with the header card (see README.md).
-LINKS = [("link-portfolio.svg", "Portfolio", 40, 182, True), ("link-linkedin.svg", "LinkedIn", 0, 110, False)]
+LINKS = [("link-portfolio.svg", "Portfolio", 40, 226, True), ("link-linkedin.svg", "LinkedIn", 0, 135, False)]
 
 
 def link_svg(text: str, x: int, w: int, dot: bool) -> str:
     sep = f'<tspan class="m"> ·</tspan>' if dot else ""
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="36" viewBox="0 0 {w} 36" role="img" aria-label="{escape(text)}">'
-        f'<style>text {{ font-family: {MONO}; font-size: 20px; }} .m {{ fill: {MUTED}; }}</style>'
-        f'<text x="{x}" y="24" fill="{ACCENT}">{escape(text)}{sep}</text></svg>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="44" viewBox="0 0 {w} 44" role="img" aria-label="{escape(text)}">'
+        f'<style>text {{ font-family: {MONO}; font-size: 26px; }} .m {{ fill: {MUTED}; }}</style>'
+        f'<text x="{x}" y="30" fill="{ACCENT}">{escape(text)}{sep}</text></svg>\n'
     )
 
 
