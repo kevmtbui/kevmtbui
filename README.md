@@ -3,30 +3,36 @@
 </p>
 
 <p align="center">
-  <b>Software developer</b> · Python, JavaScript, data and hardware<br>
-  I build things that run: data pipelines, AI apps and the occasional Raspberry Pi.<br>
-  <a href="https://kevmtbui.github.io">Portfolio</a> · <a href="https://github.com/kevmtbui?tab=repositories">Repositories</a>
+  <b>Math student at the University of Toronto</b> · Toronto, ON<br>
+  Looking for a <b>Software Engineering internship</b>.<br>
+  <a href="https://kevmtbui.github.io">Portfolio</a> · <a href="https://linkedin.com/in/kmtbui">LinkedIn</a> · <a href="https://github.com/kevmtbui?tab=repositories">Repositories</a>
 </p>
 
 ## About
 
 <table>
 <tr>
-<td width="65%" valign="top">
+<td width="62%" valign="top">
 
-I like projects with a real input and a real output: NBA data in, game projections out. A resume in, a spoken mock interview out. A button press in, a printed photo strip out.
+I like projects with a real input and a real output: NBA data in, game projections out. A resume in, a spoken mock interview out.
 
-**Focus:** `Python` · `JavaScript` · `DuckDB` · `Gemini API` · `Raspberry Pi`
+**Experience**<br>
+🏎️ **Driverless Control**, UofT Formula Racing <sub>(Sep 2025 – now)</sub><br>
+<sub>C++ controller and ROS2 control loop for the driverless car</sub><br>
+💻 **Front-End Development Intern**, WinMagic <sub>(Nov 2022 – Apr 2023)</sub><br>
+<sub>React dashboard and shared UI components used by 25+ employees</sub>
+
+**Stack:** `Python` · `C++` · `JavaScript` · `SQL` · `FastAPI` · `React` · `DuckDB` · `Polars` · `PostgreSQL` · `ROS2`
 
 </td>
-<td width="35%" valign="top">
+<td width="38%" valign="top">
 
 **By the numbers**
 
-**49** commits on my NBA model<br>
-**60** commits on a 3-person team build<br>
-**16 / 16** Advent of Code 2026 stars<br>
-**1** daily Action rebuilding my portfolio
+**10–15%** lower cross-track error over 100+ ROS2 sim runs<br>
+**25–30%** lower latency in sim from a 60–120 Hz control loop<br>
+**235** pytest tests, **85%** coverage on my NBA engine<br>
+**40+** people have used MockMate
 
 </td>
 </tr>
@@ -51,17 +57,17 @@ Right now it's all the NBA model: running its projections against real results a
 <td width="50%" valign="top">
 
 **[nba-projection-model](https://github.com/kevmtbui/nba-projection-model)**<br>
-<sub>Python · DuckDB · Parquet</sub>
+<sub>Python · SQL · DuckDB · Polars · pytest</sub>
 
-A hive-partitioned Parquet lakehouse fed by `nba_api` and pbpstats with fallbacks, live slates from the scoreboard, schedule and The Odds API, and a 90-feature matchup vector per game built only from history before tip-off.
+Daily ETL of NBA play-by-play and box scores into hive-partitioned Parquet, a leakage-safe feature pipeline and a seeded Monte Carlo simulator for minutes and box scores. Four scheduled jobs pull live odds, re-check late scratches and send Discord alerts. Every pick is graded daily on a Parquet ledger.
 
 </td>
 <td width="50%" valign="top">
 
 **[MockMate](https://github.com/kevmtbui/MockMate)**<br>
-<sub>JavaScript · Python · Google Cloud TTS</sub>
+<sub>React · FastAPI · PostgreSQL · Gemini</sub>
 
-Upload a resume and a job description. Get tailored questions read aloud, answer by voice with live transcription, then get feedback on strengths and gaps. Includes accounts and interview history.
+Full-stack AI mock interviews, built solo and used by 40+ people. It turns an uploaded resume into tailored questions, reads them aloud and grades answers against rubrics. Validated LLM output with retries means malformed responses no longer crash a session.
 
 </td>
 </tr>
@@ -87,17 +93,17 @@ Shoots 4-photo strips, dithers them for thermal paper and prints over USB. One G
 <td valign="top">
 
 **[GrowFolio](https://github.com/kevmtbui/Growfolio)**<br>
-<sub>Python · LSTM · Gemini · Chrome extension</sub>
+<sub>Python · FastAPI · PyTorch · Gemini</sub>
 
-LSTM buy/sell/hold signals, Gemini explanations and retirement allocations, with live prices from Finnhub. Built with a team of three.
+24-hour hackathon, team of 4. An LSTM ranks 3–5 tickers daily from moving-average and RSI features. I owned the FastAPI inference backend that serves scores and Gemini explanations to a browser extension.
 
 </td>
 <td valign="top">
 
 **[DeProductify](https://github.com/kevmtbui/DeProductify)**<br>
-<sub>Python · OpenCV · OCR · Gemini</sub>
+<sub>Python · OpenCV · Tesseract OCR · Gemini</sub>
 
-An anti-productivity agent. Screen capture, OCR and Gemini spot when you're focused, then cover it with a curated "aesthetic" overlay. Silly premise, real pipeline.
+8-hour hackathon, team of 2. I built the real-time screen-capture pipeline: OCR and local heuristics classify windows, with Gemini as a fallback. Silly premise, real pipeline.
 
 </td>
 </tr>

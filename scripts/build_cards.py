@@ -21,7 +21,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 
 # Repo descriptions on GitHub are empty, so the taglines live here.
 FEATURED = {
-    "nba-projection-model": "NBA game projections on a DuckDB lakehouse",
+    "nba-projection-model": "NBA projection engine",
     "MockMate": "AI mock interviews with voice and feedback",
     "kevmtbui.github.io": "Portfolio where commits become shots",
     "portable-pi-photobooth": "Raspberry Pi booth that prints on thermal paper",
@@ -145,8 +145,8 @@ def hero(user: dict, stats: list[tuple[str, int]], langs: list[str]) -> str:
     body = f"""
 <text x="40" y="70" font-size="14" class="m">Hello, I'm</text>
 {ascii_wordmark(LOGIN, 40, 102)}
-<text x="40" y="250" font-size="20">{escape(" / ".join(langs))}</text>
-<text x="40" y="280" font-size="14" class="m">Data pipelines, AI apps and hardware side quests</text>
+<text x="40" y="250" font-size="20">Python / C++ / JavaScript / SQL</text>
+<text x="40" y="280" font-size="14" class="m">Math @ University of Toronto · seeking SWE internships</text>
 <line x1="40" y1="340" x2="{w - 40}" y2="340" stroke="{LINE}"/>
 {stats_svg}
 {ascii_portrait(user["avatarUrl"], 950, 175, 270)}
@@ -159,15 +159,15 @@ def hero(user: dict, stats: list[tuple[str, int]], langs: list[str]) -> str:
 CURRENT = "nba-projection-model"
 CURRENT_STATUS = "Testing and tuning the model"
 CURRENT_POINTS = [
-    ("Data", "DuckDB + Parquet lakehouse of games, box scores and possessions"),
-    ("Features", "90-feature matchup vector per game, history before tip-off only"),
+    ("Data", "Daily ETL of 2023-26 play-by-play into Parquet, queried with DuckDB + Polars"),
+    ("Model", "Leakage-safe features + seeded Monte Carlo sim of minutes and box scores"),
+    ("Tests", "235 pytest tests, 85% coverage, every pick forward-tested on a daily ledger"),
     ("Now", "Testing the projections and adjusting the model"),
 ]
 
 
 def focus(repos: dict) -> str:
-    r, w, h = repos[CURRENT], 1200, 200
-    lang = lang_of(r)
+    r, w, h = repos[CURRENT], 1200, 220
     rows = "".join(
         f'<text x="40" y="{108 + i * 26}" font-size="13" style="fill:{ACCENT}">{escape(k)}</text>'
         f'<text x="140" y="{108 + i * 26}" font-size="13">{escape(v)}</text>'
@@ -176,7 +176,7 @@ def focus(repos: dict) -> str:
     body = (
         f'<text x="40" y="50" font-size="22">{escape(CURRENT)}</text>'
         f'<text x="{w - 40}" y="49" font-size="13" text-anchor="end" style="fill:#3fb950">● {escape(CURRENT_STATUS.lower())}</text>'
-        f'<text x="40" y="74" font-size="13" class="m">{escape(FEATURED[CURRENT])} · {escape(lang["name"])} · updated {r["pushedAt"][:10]}</text>'
+        f'<text x="40" y="74" font-size="13" class="m">{escape(FEATURED[CURRENT])} · Python, SQL, pytest · updated {r["pushedAt"][:10]}</text>'
         f'<line x1="40" y1="88" x2="{w - 40}" y2="88" stroke="{LINE}"/>'
         + rows
     )
