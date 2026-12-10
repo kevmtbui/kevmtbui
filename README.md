@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg?v=202612101350" width="100%" alt="kevmtbui: repositories and contributions">
+  <img src="assets/hero.svg?v=202612101351" width="100%" alt="kevmtbui: repositories and contributions">
 </p>
 
 <p align="center">
@@ -32,11 +32,11 @@ I like projects with a real input and a real output: NBA data in, game projectio
 
 ## What I'm building
 
-<img src="assets/focus.svg?v=202612101350" width="100%" alt="nba-projection-model: currently testing and tuning the model">
+<img src="assets/focus.svg?v=202612101351" width="100%" alt="nba-projection-model: currently testing and tuning the model">
 
 ## Languages
 
-<img src="assets/languages.svg?v=202612101350" width="100%" alt="Languages across my public repositories">
+<img src="assets/languages.svg?v=202612101351" width="100%" alt="Languages across my public repositories">
 
 ## Projects
 
@@ -99,6 +99,6 @@ Shoots 4-photo strips, dithers them for thermal paper and prints over USB. One G
 
 ## Last 30 days
 
-<img src="assets/momentum.svg?v=202612101350" width="100%" alt="Contributions over the last 30 days">
+<img src="assets/momentum.svg?v=202612101351" width="100%" alt="Contributions over the last 30 days">
 
 <sub>Cards refresh daily from my GitHub data via <code>scripts/build_cards.py</code>.</sub>
